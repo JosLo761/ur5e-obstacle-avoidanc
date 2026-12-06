@@ -1,0 +1,12 @@
+# Windows extraction/editing must preserve Linux shell scripts with LF endings.
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.xml text eol=lf
+*.mp4 binary
+*.png binary
+*.pdf binary
+*.npz binary
+*.obj text eol=lf

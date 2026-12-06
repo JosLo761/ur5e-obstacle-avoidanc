@@ -1,0 +1,70 @@
+{
+  "unchanged": [
+    "q_initial",
+    "point_a",
+    "point_b",
+    "obstacle_radius",
+    "move_duration",
+    "hold_duration",
+    "avoid_gain",
+    "activation_distance"
+  ],
+  "old_obstacle_center_m": [
+    -0.045436916704441194,
+    -0.13209124857437166,
+    0.5517179617777939
+  ],
+  "new_obstacle_center_m": [
+    -0.436636,
+    -0.028135,
+    0.231074
+  ],
+  "old_center_distance_to_reference_path_m": 0.4857264557220099,
+  "new_center_distance_to_reference_path_m": 0.10146042400495262,
+  "minimum_clearance_time_s": 2.73399999999981,
+  "closest_modeled_body": "wrist_3_link",
+  "old_maximum_posture_difference_from_free_baseline_rad": 2.6202913161025063,
+  "new_maximum_posture_difference_from_free_baseline_rad": 1.870257429394979,
+  "old_avoidance": {
+    "mode": "avoidance",
+    "engine": "MuJoCo 3.3.7",
+    "physics_timestep_s": 0.001,
+    "controller_timestep_s": 0.002,
+    "duration_s": 6.000000000000338,
+    "rms_tracking_error_mm": 0.0726393641238246,
+    "max_tracking_error_mm": 0.20000525994056026,
+    "final_tracking_error_mm": 0.004251401720934638,
+    "minimum_clearance_mm": 50.37185155205185,
+    "obstacle_contact_physics_steps": 0,
+    "maximum_obstacle_contacts": 0,
+    "self_contact_physics_steps": 0,
+    "floor_contact_physics_steps": 0,
+    "torque_saturated_physics_steps": 0,
+    "velocity_limited_control_samples": 0,
+    "maximum_actual_joint_speed_rad_s": 0.9526895951676853,
+    "minimum_joint_limit_margin_rad": 1.3502653924927042,
+    "max_null_task_velocity_residual_m_s": 5.9534909184774e-15,
+    "minimum_position_jacobian_singular_value": 0.23577697981943307
+  },
+  "new_avoidance": {
+    "mode": "avoidance",
+    "engine": "MuJoCo 3.3.7",
+    "physics_timestep_s": 0.001,
+    "controller_timestep_s": 0.002,
+    "duration_s": 6.000000000000338,
+    "rms_tracking_error_mm": 0.10675878757429104,
+    "max_tracking_error_mm": 0.32072181490507173,
+    "final_tracking_error_mm": 0.0012586296684594545,
+    "minimum_clearance_mm": 6.313100490927759,
+    "obstacle_contact_physics_steps": 0,
+    "maximum_obstacle_contacts": 0,
+    "self_contact_physics_steps": 0,
+    "floor_contact_physics_steps": 0,
+    "torque_saturated_physics_steps": 0,
+    "velocity_limited_control_samples": 0,
+    "maximum_actual_joint_speed_rad_s": 0.8596521605049275,
+    "minimum_joint_limit_margin_rad": 1.5365279394757452,
+    "max_null_task_velocity_residual_m_s": 6.411871930329824e-14,
+    "minimum_position_jacobian_singular_value": 0.26324305406823595
+  }
+}

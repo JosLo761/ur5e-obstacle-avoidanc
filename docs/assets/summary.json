@@ -1,0 +1,317 @@
+{
+  "experiment": "Three additional fixed obstacle positions",
+  "selection": "Preselected from geometric screening, then tested with active contacts.",
+  "changed_parameter": "obstacle_center only",
+  "shared_sphere_radius_m": 0.055,
+  "shared_reference": {
+    "point_a": [
+      -0.6517551633642569,
+      -0.1333,
+      0.2347607966083863
+    ],
+    "point_b": [
+      -0.4017551633642569,
+      0.1167,
+      0.3347607966083863
+    ]
+  },
+  "acceptance": {
+    "baseline_obstacle_contact": true,
+    "avoidance_obstacle_contacts": 0,
+    "avoidance_min_clearance_mm": 0.0,
+    "avoidance_max_tracking_error_mm": 1.0,
+    "avoidance_self_and_floor_contacts": 0,
+    "positive_joint_limit_margin": true
+  },
+  "cases": [
+    {
+      "id": "position_1",
+      "name": "Position 1: elevated final approach",
+      "obstacle_center_m": [
+        -0.307678,
+        0.087156,
+        0.354094
+      ],
+      "initial_clearance_mm": 47.74296625195603,
+      "metrics": {
+        "baseline": {
+          "mode": "baseline",
+          "engine": "MuJoCo 3.3.7",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "duration_s": 6.000000000000338,
+          "rms_tracking_error_mm": 38.45230626405426,
+          "max_tracking_error_mm": 75.47428853257868,
+          "final_tracking_error_mm": 75.47428853257868,
+          "minimum_clearance_mm": -1.2118065578165944,
+          "obstacle_contact_physics_steps": 3464,
+          "maximum_obstacle_contacts": 3,
+          "self_contact_physics_steps": 0,
+          "floor_contact_physics_steps": 0,
+          "torque_saturated_physics_steps": 0,
+          "velocity_limited_control_samples": 0,
+          "maximum_actual_joint_speed_rad_s": 0.3681508728674634,
+          "minimum_joint_limit_margin_rad": 1.062862967686006,
+          "max_null_task_velocity_residual_m_s": 0.0,
+          "minimum_position_jacobian_singular_value": 0.28836341370478824
+        },
+        "avoidance": {
+          "mode": "avoidance",
+          "engine": "MuJoCo 3.3.7",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "duration_s": 6.000000000000338,
+          "rms_tracking_error_mm": 0.06999313918426964,
+          "max_tracking_error_mm": 0.19328326884485958,
+          "final_tracking_error_mm": 0.024824691478864427,
+          "minimum_clearance_mm": 5.10062428542761,
+          "obstacle_contact_physics_steps": 0,
+          "maximum_obstacle_contacts": 0,
+          "self_contact_physics_steps": 0,
+          "floor_contact_physics_steps": 0,
+          "torque_saturated_physics_steps": 0,
+          "velocity_limited_control_samples": 0,
+          "maximum_actual_joint_speed_rad_s": 0.8116662696683765,
+          "minimum_joint_limit_margin_rad": 1.4981313776664136,
+          "max_null_task_velocity_residual_m_s": 2.1289250511411185e-14,
+          "minimum_position_jacobian_singular_value": 0.2830891200343123
+        }
+      },
+      "first_baseline_contact_s": 2.3359999999998537,
+      "minimum_avoidance_clearance_time_s": 6.000000000000338,
+      "checks": {
+        "baseline_hits": true,
+        "avoidance_has_no_obstacle_contacts": true,
+        "avoidance_has_positive_clearance": true,
+        "avoidance_tracks_within_1_mm": true,
+        "avoidance_has_no_self_or_floor_contacts": true,
+        "avoidance_within_joint_limits": true
+      },
+      "passed": true,
+      "refined_avoidance_metrics": {
+        "mode": "avoidance",
+        "engine": "MuJoCo 3.3.7",
+        "physics_timestep_s": 0.0005,
+        "controller_timestep_s": 0.002,
+        "duration_s": 5.999999999999394,
+        "rms_tracking_error_mm": 0.07296226049650634,
+        "max_tracking_error_mm": 0.19297745912464034,
+        "final_tracking_error_mm": 0.025159230848918808,
+        "minimum_clearance_mm": 5.101394955372387,
+        "obstacle_contact_physics_steps": 0,
+        "maximum_obstacle_contacts": 0,
+        "self_contact_physics_steps": 0,
+        "floor_contact_physics_steps": 0,
+        "torque_saturated_physics_steps": 0,
+        "velocity_limited_control_samples": 0,
+        "maximum_actual_joint_speed_rad_s": 0.8116015790183967,
+        "minimum_joint_limit_margin_rad": 1.49809680950901,
+        "max_null_task_velocity_residual_m_s": 2.1328522137515303e-14,
+        "minimum_position_jacobian_singular_value": 0.28309058040886426
+      },
+      "refinement_clearance_change_mm": 0.000770669944777147,
+      "refinement_passed": true
+    },
+    {
+      "id": "position_2",
+      "name": "Position 2: lower final approach",
+      "obstacle_center_m": [
+        -0.306775,
+        0.117955,
+        0.299927
+      ],
+      "initial_clearance_mm": 103.78724212321944,
+      "metrics": {
+        "baseline": {
+          "mode": "baseline",
+          "engine": "MuJoCo 3.3.7",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "duration_s": 6.000000000000338,
+          "rms_tracking_error_mm": 16.460230035438595,
+          "max_tracking_error_mm": 34.17763813639315,
+          "final_tracking_error_mm": 34.17763813639315,
+          "minimum_clearance_mm": -0.8327654899642628,
+          "obstacle_contact_physics_steps": 2149,
+          "maximum_obstacle_contacts": 1,
+          "self_contact_physics_steps": 0,
+          "floor_contact_physics_steps": 0,
+          "torque_saturated_physics_steps": 0,
+          "velocity_limited_control_samples": 0,
+          "maximum_actual_joint_speed_rad_s": 0.24905096442505545,
+          "minimum_joint_limit_margin_rad": 1.0606997279352859,
+          "max_null_task_velocity_residual_m_s": 0.0,
+          "minimum_position_jacobian_singular_value": 0.2848055159671016
+        },
+        "avoidance": {
+          "mode": "avoidance",
+          "engine": "MuJoCo 3.3.7",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "duration_s": 6.000000000000338,
+          "rms_tracking_error_mm": 0.06537645169932595,
+          "max_tracking_error_mm": 0.13918724980944006,
+          "final_tracking_error_mm": 0.013802401293277124,
+          "minimum_clearance_mm": 5.909465444024667,
+          "obstacle_contact_physics_steps": 0,
+          "maximum_obstacle_contacts": 0,
+          "self_contact_physics_steps": 0,
+          "floor_contact_physics_steps": 0,
+          "torque_saturated_physics_steps": 0,
+          "velocity_limited_control_samples": 0,
+          "maximum_actual_joint_speed_rad_s": 0.5273510126606447,
+          "minimum_joint_limit_margin_rad": 1.506416170671024,
+          "max_null_task_velocity_residual_m_s": 3.0155957510167054e-14,
+          "minimum_position_jacobian_singular_value": 0.2697020552420024
+        }
+      },
+      "first_baseline_contact_s": 3.851999999999687,
+      "minimum_avoidance_clearance_time_s": 6.000000000000338,
+      "checks": {
+        "baseline_hits": true,
+        "avoidance_has_no_obstacle_contacts": true,
+        "avoidance_has_positive_clearance": true,
+        "avoidance_tracks_within_1_mm": true,
+        "avoidance_has_no_self_or_floor_contacts": true,
+        "avoidance_within_joint_limits": true
+      },
+      "passed": true,
+      "refined_avoidance_metrics": {
+        "mode": "avoidance",
+        "engine": "MuJoCo 3.3.7",
+        "physics_timestep_s": 0.0005,
+        "controller_timestep_s": 0.002,
+        "duration_s": 5.999999999999394,
+        "rms_tracking_error_mm": 0.06830257481597293,
+        "max_tracking_error_mm": 0.14359208538527984,
+        "final_tracking_error_mm": 0.013456191424586062,
+        "minimum_clearance_mm": 5.909822465301029,
+        "obstacle_contact_physics_steps": 0,
+        "maximum_obstacle_contacts": 0,
+        "self_contact_physics_steps": 0,
+        "floor_contact_physics_steps": 0,
+        "torque_saturated_physics_steps": 0,
+        "velocity_limited_control_samples": 0,
+        "maximum_actual_joint_speed_rad_s": 0.527475085549876,
+        "minimum_joint_limit_margin_rad": 1.5064003626135651,
+        "max_null_task_velocity_residual_m_s": 3.003684754176988e-14,
+        "minimum_position_jacobian_singular_value": 0.26970296784546377
+      },
+      "refinement_clearance_change_mm": 0.0003570212763621683,
+      "refinement_passed": true
+    },
+    {
+      "id": "position_3",
+      "name": "Position 3: moving wrist passage",
+      "obstacle_center_m": [
+        -0.370247,
+        0.03083,
+        0.260076
+      ],
+      "initial_clearance_mm": 66.7481448850775,
+      "metrics": {
+        "baseline": {
+          "mode": "baseline",
+          "engine": "MuJoCo 3.3.7",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "duration_s": 6.000000000000338,
+          "rms_tracking_error_mm": 35.77450422085677,
+          "max_tracking_error_mm": 61.356675331299094,
+          "final_tracking_error_mm": 35.85306361430226,
+          "minimum_clearance_mm": -0.7277656945286065,
+          "obstacle_contact_physics_steps": 3520,
+          "maximum_obstacle_contacts": 2,
+          "self_contact_physics_steps": 0,
+          "floor_contact_physics_steps": 0,
+          "torque_saturated_physics_steps": 0,
+          "velocity_limited_control_samples": 0,
+          "maximum_actual_joint_speed_rad_s": 0.3252821065807982,
+          "minimum_joint_limit_margin_rad": 1.062903810972493,
+          "max_null_task_velocity_residual_m_s": 0.0,
+          "minimum_position_jacobian_singular_value": 0.28836341370478824
+        },
+        "avoidance": {
+          "mode": "avoidance",
+          "engine": "MuJoCo 3.3.7",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "duration_s": 6.000000000000338,
+          "rms_tracking_error_mm": 0.07289072339991169,
+          "max_tracking_error_mm": 0.2883353899573757,
+          "final_tracking_error_mm": 0.00885521590200393,
+          "minimum_clearance_mm": 8.10194092545976,
+          "obstacle_contact_physics_steps": 0,
+          "maximum_obstacle_contacts": 0,
+          "self_contact_physics_steps": 0,
+          "floor_contact_physics_steps": 0,
+          "torque_saturated_physics_steps": 1,
+          "velocity_limited_control_samples": 0,
+          "maximum_actual_joint_speed_rad_s": 0.8487157665383825,
+          "minimum_joint_limit_margin_rad": 1.517136107173312,
+          "max_null_task_velocity_residual_m_s": 4.016275942419002e-14,
+          "minimum_position_jacobian_singular_value": 0.24652143174820845
+        }
+      },
+      "first_baseline_contact_s": 2.4819999999998377,
+      "minimum_avoidance_clearance_time_s": 3.5279999999997225,
+      "checks": {
+        "baseline_hits": true,
+        "avoidance_has_no_obstacle_contacts": true,
+        "avoidance_has_positive_clearance": true,
+        "avoidance_tracks_within_1_mm": true,
+        "avoidance_has_no_self_or_floor_contacts": true,
+        "avoidance_within_joint_limits": true
+      },
+      "passed": true,
+      "refined_avoidance_metrics": {
+        "mode": "avoidance",
+        "engine": "MuJoCo 3.3.7",
+        "physics_timestep_s": 0.0005,
+        "controller_timestep_s": 0.002,
+        "duration_s": 5.999999999999394,
+        "rms_tracking_error_mm": 0.07582401633801351,
+        "max_tracking_error_mm": 0.28897515174260846,
+        "final_tracking_error_mm": 0.00886068402736797,
+        "minimum_clearance_mm": 8.102017952840539,
+        "obstacle_contact_physics_steps": 0,
+        "maximum_obstacle_contacts": 0,
+        "self_contact_physics_steps": 0,
+        "floor_contact_physics_steps": 0,
+        "torque_saturated_physics_steps": 1,
+        "velocity_limited_control_samples": 0,
+        "maximum_actual_joint_speed_rad_s": 0.8484969235784848,
+        "minimum_joint_limit_margin_rad": 1.517122620192677,
+        "max_null_task_velocity_residual_m_s": 4.1193117582124146e-14,
+        "minimum_position_jacobian_singular_value": 0.24651980238044974
+      },
+      "refinement_clearance_change_mm": 7.702738077952631e-05,
+      "refinement_passed": true
+    }
+  ],
+  "shared_settings": {
+    "q_initial": [
+      0.0,
+      -1.0471975511965976,
+      1.5707963267948966,
+      -0.5235987755982988,
+      1.5707963267948966,
+      0.0
+    ],
+    "point_a": [
+      -0.6517551633642569,
+      -0.1333,
+      0.2347607966083863
+    ],
+    "point_b": [
+      -0.4017551633642569,
+      0.1167,
+      0.3347607966083863
+    ],
+    "obstacle_radius": 0.055,
+    "move_duration": 5.0,
+    "hold_duration": 1.0,
+    "avoid_gain": 15.0,
+    "activation_distance": 0.16
+  }
+}

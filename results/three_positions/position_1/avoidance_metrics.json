@@ -1,0 +1,21 @@
+{
+  "mode": "avoidance",
+  "engine": "MuJoCo 3.3.7",
+  "physics_timestep_s": 0.001,
+  "controller_timestep_s": 0.002,
+  "duration_s": 6.000000000000338,
+  "rms_tracking_error_mm": 0.06999313918426964,
+  "max_tracking_error_mm": 0.19328326884485958,
+  "final_tracking_error_mm": 0.024824691478864427,
+  "minimum_clearance_mm": 5.10062428542761,
+  "obstacle_contact_physics_steps": 0,
+  "maximum_obstacle_contacts": 0,
+  "self_contact_physics_steps": 0,
+  "floor_contact_physics_steps": 0,
+  "torque_saturated_physics_steps": 0,
+  "velocity_limited_control_samples": 0,
+  "maximum_actual_joint_speed_rad_s": 0.8116662696683765,
+  "minimum_joint_limit_margin_rad": 1.4981313776664136,
+  "max_null_task_velocity_residual_m_s": 2.1289250511411185e-14,
+  "minimum_position_jacobian_singular_value": 0.2830891200343123
+}

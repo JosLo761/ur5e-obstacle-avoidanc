@@ -1,0 +1,7 @@
+# Direct numerical dependencies are fixed to the environment used for results.
+# The complete locked environment requires Python >=3.12 (tested on 3.12).
+mujoco==3.3.7
+numpy==2.3.5
+matplotlib==3.10.8
+# Pillow adds readable labels to recorded video frames.
+Pillow==13.0.0

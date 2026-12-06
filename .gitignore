@@ -1,0 +1,13 @@
+# Project-local dependencies and temporary interpreter output.
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+# Editor/operating-system files are not needed to reproduce the project.
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Preserve the delivered videos, metrics and data in results/ for inspection.
+# Exclude local packaging output if an archive is created inside the checkout.
+*.zip

@@ -1,0 +1,58 @@
+{
+  "python_environment": "Fresh isolated venv; include-system-site-packages=false",
+  "working_directory": "/tmp; project directory contains spaces",
+  "default_numerical_result_comparison": {
+    "baseline": "All recorded arrays reproduced exactly",
+    "avoidance": "All recorded arrays reproduced exactly",
+    "baseline_free": "All recorded arrays reproduced exactly"
+  },
+  "three_position_result_comparison": {
+    "position_1": "Both controllers reproduced exactly",
+    "position_2": "Both controllers reproduced exactly",
+    "position_3": "Both controllers reproduced exactly"
+  },
+  "physics_refinement": "All three cases passed again at 0.5 ms physics / 2 ms control",
+  "regenerated_video": {
+    "width": 1600,
+    "height": 1120,
+    "duration": "8.100000",
+    "nb_frames": "243"
+  },
+  "actual_execution_host": {
+    "system": "Linux",
+    "distribution": "Debian GNU/Linux 13",
+    "architecture": "x86_64",
+    "python": "3.12.16"
+  },
+  "complete_lock_installation": "PASS in a second fresh virtual environment",
+  "unchanged_core_computations": [
+    "controllers.py",
+    "kinematics.py",
+    "geometry.py",
+    "simulate.py",
+    "validate.py",
+    "build_model.py",
+    "render.py",
+    "run_all.py",
+    "run_three_positions.py",
+    "analyze.py",
+    "analyze_three_positions.py",
+    "search_scenario.py"
+  ],
+  "source_sha256": {
+    "analyze_three_positions.py": "15bff5dcb3c588336fc87d70520265f47ee85a3fce738a3e546253e475af49eb",
+    "validate.py": "e26f609c691c30068ddcf9127cd543ac58d7eab835b203a3829767442527cb87",
+    "run_three_positions.py": "5b4dca2194b5e36c65a906f17b486a035aa41540496790636ac0bb26c3b3d0e7",
+    "build_homepage.py": "4a1e1f53592b9d250e15fb08801c8483ebfdf3f960046f241da238143178ec74",
+    "simulate.py": "566bd375f1fd3c46206b801093048ae0174b43f3a55e96fba4fede0b5f7d913a",
+    "kinematics.py": "066f67b9c9fd199aed34194baa8ffbc47b3f8daca5acba5eee9ad91b9b8eafa1",
+    "analyze.py": "ba850002f94edb029da9801b85696fa4e36f4d4365e7ab30c87054aae4eb5f94",
+    "search_scenario.py": "df9727a300c20e8144719cfd975ed828c239dc0c936083eb3c2a15960f8caa22",
+    "doctor.py": "920a5c3e0372c4e72740ef5dedb3eb80bd2d7b5758f049655b4908bcdd592f8e",
+    "render.py": "e5bdd6a45442d9413f41f77f30b5af22bedf47bc20f219a0d3606e0065be178a",
+    "build_model.py": "069d6efbea990da68601389d7704aaec48721e1cb634020524eab88385f3721a",
+    "geometry.py": "dfc2f507e0ce0190f3ae5e4daa62fdd4bc44ff272b341d0a99f3a91f536b0f7c",
+    "run_all.py": "7502c03e6f15a5c811235798f57c2354fbd2edf29f254d45d0c40c9d5645851b",
+    "controllers.py": "8bed46a5e30ef86bfdaaf3be3f83e20e28113cdaf357874950f1c75170715ab4"
+  }
+}
