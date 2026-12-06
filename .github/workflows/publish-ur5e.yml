@@ -11,7 +11,7 @@ on:
       - .github/workflows/publish-ur5e.yml
   workflow_dispatch:
 
-# Each job receives only the repository permissions it needs.
+# Each job receives only the permissions it needs.
 permissions:
   contents: read
 
@@ -48,7 +48,7 @@ jobs:
                       'results/three_positions/summary.json']
 
           if archive.is_file():
-              # Confirm that the uploaded file is the prepared package.
+              # Verify the package before extracting any files.
               expected = '7e347e4e92f1cabcae0b8f75442050bbf54e08c78e1485089c96be0f931e4ea7'
               actual = hashlib.sha256(archive.read_bytes()).hexdigest()
               if actual != expected:
@@ -85,7 +85,6 @@ jobs:
               if count != 133:
                   raise SystemExit('Expected 133 prepared project files.')
 
-              # Keep the actual source files in the current tree.
               # The original archive remains available in Git history.
               archive.unlink()
               print('Imported', count, 'verified project files.')
@@ -117,7 +116,7 @@ jobs:
         with:
           path: docs
 
-    deploy:
+  deploy:
     needs: import-and-build
     runs-on: ubuntu-24.04
     timeout-minutes: 15
