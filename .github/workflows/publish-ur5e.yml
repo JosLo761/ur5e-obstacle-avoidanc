@@ -1,0 +1,126 @@
+# Upload ur5e_project.tar.xz before running this workflow.
+# Select Settings > Pages > Source > GitHub Actions.
+name: Publish UR5e project and homepage
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ur5e_project.tar.xz
+      - docs/**
+      - .github/workflows/publish-ur5e.yml
+  workflow_dispatch:
+
+# Each job receives only the repository permissions it needs.
+permissions:
+  contents: read
+
+concurrency:
+  group: ur5e-publication
+  cancel-in-progress: false
+
+jobs:
+  import-and-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - name: Check out the existing repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Verify and unpack the supplied project
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path, PurePosixPath
+          import tarfile
+
+          root = Path.cwd().resolve()
+          archive = root / 'ur5e_project.tar.xz'
+          required = ['README.md', 'controllers.py', 'setup.sh',
+                      'requirements-lock.txt', 'docs/index.html',
+                      'results/three_positions/summary.json']
+
+          if archive.is_file():
+              # Confirm that the uploaded file is the prepared package.
+              expected = '7e347e4e92f1cabcae0b8f75442050bbf54e08c78e1485089c96be0f931e4ea7'
+              actual = hashlib.sha256(archive.read_bytes()).hexdigest()
+              if actual != expected:
+                  raise SystemExit('Package checksum mismatch. Upload the supplied archive unchanged.')
+
+              count = 0
+              with tarfile.open(archive, 'r:xz') as package:
+                  for member in package.getmembers():
+                      # Reject unsafe paths and nonregular files.
+                      path = PurePosixPath(member.name)
+                      if (path.is_absolute() or '..' in path.parts or
+                          not path.parts or path.parts[0] != 'UR5e_MuJoCo_Project' or
+                          not member.isfile()):
+                          raise SystemExit('Unexpected archive entry: ' + member.name)
+
+                      relative = Path(*path.parts[1:])
+                      if not relative.parts or relative.parts[0] in ['.git', '.github']:
+                          raise SystemExit('Refusing repository metadata in the package.')
+
+                      target = root / relative
+                      if not target.resolve().is_relative_to(root):
+                          raise SystemExit('Destination escapes the repository.')
+                      if target.is_symlink():
+                          raise SystemExit('Refusing to replace a symbolic link.')
+
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      content = package.extractfile(member)
+                      if content is None:
+                          raise SystemExit('Could not read: ' + member.name)
+                      target.write_bytes(content.read())
+                      target.chmod(member.mode & 0o777)
+                      count += 1
+
+              if count != 133:
+                  raise SystemExit('Expected 133 prepared project files.')
+
+              # Keep the actual source files in the current tree.
+              # The original archive remains available in Git history.
+              archive.unlink()
+              print('Imported', count, 'verified project files.')
+          else:
+              print('Archive already imported; using committed source files.')
+
+          for name in required:
+              if not (root / name).is_file():
+                  raise SystemExit('Missing required project file: ' + name)
+          print('Project and homepage assets are ready.')
+          PY
+
+      - name: Commit the extracted project
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          if ! git diff --cached --quiet; then
+            git commit -m 'Import documented UR5e code, results and homepage'
+            git push origin HEAD:main
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the homepage and media
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+
+  deploy:
+    needs: import-and-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token
