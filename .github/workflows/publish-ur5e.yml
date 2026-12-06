@@ -117,10 +117,17 @@ jobs:
         with:
           path: docs
 
-  deploy:
+    deploy:
     needs: import-and-build
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       pages: write
-      id-token
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
