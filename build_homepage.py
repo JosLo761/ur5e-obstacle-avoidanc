@@ -1,7 +1,7 @@
 """Build the complete GitHub Pages presentation using only the standard library.
 
-All math is already native MathML inside homepage_template.html. Its equations
-remain readable without a CDN, external font, or browser math dependency. This
+Equations are pre-rendered STIX SVG paths inside homepage_template.html, with
+accessible MathML and original TeX alongside. They need no CDN or web font. This
 builder refreshes tables from verified JSON and embeds two vector plots and a
 recorded geometry dataset. It does not run physical simulations.
 

@@ -149,5 +149,14 @@
     "rejects_media_for_different_recordings": true,
     "rejects_visible_table_disagreeing_with_raw_data": true,
     "rejects_metrics_disagreeing_with_raw_physics": true
+  },
+  "editorial_revision": {
+    "physics_rerun_for_this_editorial_revision": false,
+    "physical_sources_and_recordings_unchanged": true,
+    "equations": "50 STIX SVG expressions with accessible MathML and original TeX",
+    "visible_metrics_and_all_726_recorded_viewer_frames_rechecked": true,
+    "desktop_and_mobile_width_visual_checks": true,
+    "source_links_resolve_both_documented_repository_names": true,
+    "mathematical_renderer_required_by_default_pipeline": false
   }
 }

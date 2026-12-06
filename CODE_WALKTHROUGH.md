@@ -124,3 +124,10 @@ The three-position suite keeps gains, initial joints, radius, timing, and desire
 A recording fingerprint hashes array names, dtypes, shapes, and sample bytes together with physical model/source inputs. Video/PNG file hashes are paired with that fingerprint only after the renderers finish successfully. `--complete --no-video` checks an existing pairing and stops if the saved clips belong to different recordings. This avoids silently displaying old videos beside newly computed curves. A different computer can produce slightly different floating-point samples; if that changes the fingerprint, regenerate media instead of assuming identity.
 
 `build_homepage.py` reads the metric JSON files, prepared vector figures, and recorded geometry JSON. Its table values and video-selector readouts are generated from those files. The mathematical narrative describes the fixed submitted task; the consistency check rejects incompatible task settings rather than displaying a derivation for another experiment. The controller equations, gains, obstacle positions, and physical limits remain those already explained above.
+
+
+## Presentation typography and narrative
+
+The mathematical presentation is organized as a causal argument: define the position task, establish unobstructed baseline tracking, identify link contact as the failure mechanism, measure capsule clearance, project its gradient into the position-task null space, and inspect physical outcomes. Long DH and objective-function derivations remain expandable.
+
+Visible formulas use pre-rendered STIX SVG paths. Independent statements wrap between SVG fragments on narrow screens, while each expression keeps its glyph proportions. Accessible MathML and original TeX remain in the template. `typeset_website_math.py` is an optional editing tool; it is not called by the simulation or complete-project pipeline. Thus rebuilding the project does not require a new graphics/math package beyond the existing locked environment.

@@ -22,7 +22,7 @@ Download and extract the complete project archive on your computer. Open the inn
 
 From the repository choose **Add file > Upload files**. Use two batches to stay below the web uploader's 100-file limit:
 
-- **Batch 1 (66 files):** all files directly in the project root, plus the `models/`, `lessons/`, and `scenarios/` folders. Include `.gitignore` and `.gitattributes` if your file browser shows them. Commit these files.
+- **Batch 1 (68 files):** all files directly in the project root, plus the `models/`, `lessons/`, and `scenarios/` folders. Include `.gitignore` and `.gitattributes` if your file browser shows them. Commit these files.
 - **Batch 2 (82 files):** `results/`, `reference_easy/`, and `docs/`. Commit these folders without changing their names or internal structure.
 
 Drag whole selected folders into the upload area to preserve their paths. Every individual file in the prepared package is below the 25 MiB browser-upload limit. The archive itself can be larger because it is meant to be extracted before uploading.

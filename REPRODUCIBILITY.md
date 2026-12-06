@@ -46,10 +46,16 @@ The controllers, geometry, reference trajectories, and physical contact checks d
 
 Use `bash run_demo.sh --complete` to reproduce the entire submission, including the original main pair, free-space basic control, three additional pairs, all three refined physics runs, videos, plots, recorded-state inspector, and the full mathematical webpage.
 
-The revised website uses native MathML and embedded SVG figures. Its desktop Chrome preview and a 390-pixel mobile iframe were visually inspected. Equation rendering, video selection, recorded-state playback, and presentation controls were exercised. The responsive-width check did not show document-wide horizontal overflow. A physical Android/iOS device and an exported print-dialog PDF were not inspected.
+The revised website uses pre-rendered STIX SVG equations, accessible MathML, and embedded vector evidence figures. Equation typesetting is prepared in the source template; no optional math-editing package is needed by the complete-project pipeline. Its desktop Chrome preview and a 390-pixel mobile iframe were visually inspected. Equation rendering, video selection, recorded-state playback, and presentation controls were exercised. The responsive-width check did not show document-wide horizontal overflow. A physical Android/iOS device and an exported print-dialog PDF were not inspected.
 
 `verify_project.py` independently recomputes error and clearance metrics from the NPZ logs, validates the visible three-position HTML table, checks the 726 embedded viewer samples against those logs, and confirms media hashes. A semantic recording fingerprint covers the raw samples and physical model/source inputs. It prevents numerical-only reconstruction from silently reusing clips from another physical recording.
 
 The complete pipeline was additionally exercised from a project path containing spaces and launched from `/tmp`, starting with **no `results/` or `docs/` tree**. That check reused the already verified isolated dependency environment without system site packages; it did not claim a new installation or a new operating-system test. Its final outcome and comparison with the previously delivered logs are recorded in `results/unified_reproduction_checks.json`. `results/project_consistency.json` is also published as `docs/assets/project_consistency.json`.
 
 A local successful build is not a claim that the replacement has already been committed to the external repository or publicly deployed. The supplied GitHub update workflow imports the prepared revision and deploys it through the owner's repository-scoped Actions permissions. Public deployment remains pending until that new workflow completes there.
+
+## Mathematical presentation revision
+
+The narrative now introduces the failure mechanism before developing the geometric objective and its null-space projection. Full DH parameters and the clearance-objective derivation are expandable. The visible equations use pre-rendered STIX glyph paths with accessible MathML and original TeX. Compound statements wrap between vector fragments on narrow screens. Desktop matrices and the central controller law, plus a 390-pixel mobile iframe, were visually inspected. The default build still needs only the existing locked simulation packages.
+
+The physical control/rendering source and saved recordings were unchanged in this editorial pass. `verify_project.py --check-webpage` rechecked the metric table, media hashes, and all 726 embedded inspector samples. Physical simulations were not rerun for this typography-only revision.

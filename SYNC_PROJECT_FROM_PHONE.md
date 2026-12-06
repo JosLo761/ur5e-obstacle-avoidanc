@@ -10,16 +10,30 @@ This update keeps the source code, recorded physics results, media, and complete
 
 ## Update the existing repository
 
-1. Download `UR5e_Project_Sync.zip` without extracting or renaming it.
-2. Open the existing `JosLo761/ur5e-obstacle-avoidance` repository in Chrome and go to its **Code** page, at the repository root.
-3. Select **Add file > Upload files**, upload the sync ZIP, and commit directly to **main** with message `Upload complete project synchronization`.
-4. Keep **Settings > Pages > Source = GitHub Actions**.
-5. Select **Add file > Create new file**. Enter exactly `.github/workflows/sync-project.yml` as the filename.
-6. Paste the entire supplied `sync-project.yml` contents, using its copy button when displayed in chat. Confirm that the final line is `uses: actions/deploy-pages@v4`.
-7. Commit directly to **main** with message `Synchronize project code and mathematical presentation`.
-8. Open **Actions > Synchronize UR5e project and webpage**. Wait for its job to finish successfully, then refresh the existing homepage.
+This revision improves the presentation typography and narrative. Apply the
+workflow change **before** uploading the new ZIP, because the existing workflow
+pins the checksum of the previous update.
 
-The workflow verifies the payload checksum, refuses unsafe archive paths, preserves Git history, commits the updated project files without a force push, and deploys the `docs/` directory. It uses the standard repository-scoped GitHub Actions token and requires no personal access token or password from chat. GitHub-hosted execution is pending until this workflow runs in your repository.
+1. Download the new `UR5e_Project_Sync.zip` and the accompanying `sync-project.yml`. Keep the ZIP filename unchanged and do not extract it.
+2. In the existing course repository, open `.github/workflows/sync-project.yml` and use the pencil button to edit it.
+3. Replace the workflow contents with the supplied version. Its `expected` checksum must match the new update. Commit directly to main with message `Prepare refined presentation update`.
+4. Return to the repository root. Select **Add file > Upload files**, upload the new `UR5e_Project_Sync.zip`, and commit directly to main with message `Improve mathematical presentation and narrative`.
+5. Keep **Settings > Pages > Source = GitHub Actions**.
+6. Open **Actions > Synchronize UR5e project and webpage** and wait for the newest run to succeed. Refresh the existing homepage.
+
+If the synchronization workflow does not yet exist, create it at the same path before uploading the ZIP. An initial missing-revision error on a brand-new repository is resolved by the subsequent payload upload; this update is intended for the existing course repository containing the original complete project.
+
+The workflow verifies the payload checksum, refuses unsafe archive paths,
+preserves Git history, commits updated files without force-pushing, and deploys
+`docs/`. It uses GitHub's repository-scoped Actions token. No personal token or
+password is requested in chat. Public deployment remains pending until the new
+workflow completes in your repository.
+
+The delivered page uses static STIX vector equations, accessible MathML, and
+original TeX annotations. Normal reproduction does not require any new math
+package. Only the optional equation-editing tool uses
+`requirements-website-math.txt`. Public source links adapt to either documented
+project name, with or without the final e, in the GitHub Pages URL.
 
 ## Reproduce the exact submitted experiment
 
