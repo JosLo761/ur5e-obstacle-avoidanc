@@ -36,7 +36,7 @@ jobs:
           root = Path.cwd().resolve()
           archive = root / 'UR5e_Project_Sync.zip'
           if archive.is_file():
-              expected = '77fd3c3ce50e74d238ad968464c148d74ef8bdcd353bc26af3ef1c6dcd83e25a'
+              expected = 'c0a97ca73dbe5390f7bf1d405d2b07b3a022207be75d6a731ff6215edd2cc0f1'
               if hashlib.sha256(archive.read_bytes()).hexdigest() != expected:
                   raise SystemExit('Update checksum mismatch; upload the supplied ZIP unchanged.')
               with zipfile.ZipFile(archive) as update:
