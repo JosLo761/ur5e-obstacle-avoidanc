@@ -113,3 +113,14 @@ Contacts are counted at physical steps. A value such as 3464 contact samples des
 `render.py` reads the recorded physical states. Red links and yellow rings are triggered by real obstacle contacts recomputed at those states. The lower close-ups show collision primitives. Pauses repeat recorded frames with simulation time held; they do not change motion or controller outcomes.
 
 The three-position suite keeps gains, initial joints, radius, timing, and desired path unchanged. It reports both nominal and refined physics timesteps, including the one nominal torque-saturated step in position 3. Full results and the selected-case limitations are retained in its report.
+
+
+## Complete project and webpage pipeline
+
+`bash run_demo.sh --complete` selects `run_complete_project.py`. The orchestration uses the same interpreter for every stage and resolves paths from the project directory. It executes the main pair plus free-space basic control, the three additional pairs, and all three timestep refinements. It then renders comparison videos, reconstructs the browser inspector from saved joint states, plots the recorded measurements, and builds the complete mathematical page.
+
+`verify_project.py` is the link between those outputs. It recomputes RMS/final/maximum position errors and minimum geometric clearance from raw NPZ arrays. It checks suite acceptance, verifies the visible HTML table, and compares all 726 embedded inspector samples against the original logs. The final JSON report is available both in `results/project_consistency.json` and `docs/assets/project_consistency.json`.
+
+A recording fingerprint hashes array names, dtypes, shapes, and sample bytes together with physical model/source inputs. Video/PNG file hashes are paired with that fingerprint only after the renderers finish successfully. `--complete --no-video` checks an existing pairing and stops if the saved clips belong to different recordings. This avoids silently displaying old videos beside newly computed curves. A different computer can produce slightly different floating-point samples; if that changes the fingerprint, regenerate media instead of assuming identity.
+
+`build_homepage.py` reads the metric JSON files, prepared vector figures, and recorded geometry JSON. Its table values and video-selector readouts are generated from those files. The mathematical narrative describes the fixed submitted task; the consistency check rejects incompatible task settings rather than displaying a derivation for another experiment. The controller equations, gains, obstacle positions, and physical limits remain those already explained above.

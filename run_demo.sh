@@ -17,12 +17,15 @@ CHECK_ONLY=0
 for argument in "$@"; do
     case "$argument" in
         --three-positions) SUITE='three' ;;
+        --complete) SUITE='complete' ;;
         --no-video) NO_VIDEO=1 ;;
         --render-only) RENDER_ONLY=1 ;;
         --check) CHECK_ONLY=1 ;;
         --help|-h)
-            echo 'Usage: bash run_demo.sh [--three-positions] [--no-video] [--render-only] [--check]'
+            echo 'Usage: bash run_demo.sh [--complete | --three-positions] [--no-video] [--render-only] [--check]'
             echo 'Default: validate, simulate, plot, and render the main comparison.'
+            echo '--complete: reproduce the main experiment, all three positions, and the entire webpage.'
+            echo '--complete --no-video: reuse videos only if they match the regenerated physical logs.'
             echo '--check: check dependencies and model files without changing simulation results.'
             exit 0 ;;
         *) echo "Unknown option: $argument. Use --help." >&2; exit 2 ;;
@@ -47,7 +50,9 @@ if (( CHECK_ONLY )); then exit 0; fi
 OPTIONS=()
 if (( NO_VIDEO )); then OPTIONS+=(--no-video); fi
 if (( RENDER_ONLY )); then OPTIONS+=(--render-only); fi
-if [[ "$SUITE" == 'three' ]]; then
+if [[ "$SUITE" == 'complete' ]]; then
+    "$PROJECT_PYTHON" run_complete_project.py "${OPTIONS[@]}"
+elif [[ "$SUITE" == 'three' ]]; then
     "$PROJECT_PYTHON" run_three_positions.py "${OPTIONS[@]}"
 elif (( RENDER_ONLY )); then
     "$PROJECT_PYTHON" render.py

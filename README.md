@@ -24,16 +24,18 @@ bash setup.sh
 bash run_demo.sh --no-video
 ```
 
-5. Generate the synchronized video with offscreen rendering:
+5. Reproduce the complete submission and mathematical website, including all comparison videos:
 
 ```bash
-bash run_demo.sh
+bash run_demo.sh --complete
 ```
 
 The installer uses `requirements-lock.txt`, including pinned transitive dependencies from the clean verification run. `requirements.txt` lists the four direct dependencies for inspection. The launcher automatically uses `.venv/bin/python`; manual environment activation is unnecessary. Internet access is needed during package installation, but simulation uses the bundled robot assets. Do not run the project with `sudo`, and do not use `sudo pip`.
 
 | Command | Result |
 | --- | --- |
+| `bash run_demo.sh --complete` | Reproduce all nine nominal physical runs, three refinements, videos, figures, and the full mathematical webpage; verify agreement. |
+| `bash run_demo.sh --complete --no-video` | Recompute all physics and the webpage while reusing videos only when their recording fingerprint still matches. |
 | `bash run_demo.sh --check` | Check Python versions, dependencies, and model assets without running motion. |
 | `bash run_demo.sh --no-video` | Run the main physical experiment, free-space baseline, numerical checks, and PNG/PDF plots. |
 | `bash run_demo.sh` | Also render the main comparison MP4. |
@@ -41,6 +43,10 @@ The installer uses `requirements-lock.txt`, including pinned transitive dependen
 | `bash run_demo.sh --three-positions` | Also render individual videos and the combined three-position video. |
 | `bash run_demo.sh --render-only` | Regenerate the main video from existing physical logs. |
 | `bash run_demo.sh --three-positions --render-only` | Regenerate suite videos from existing physical logs. |
+
+For the complete submission, use **`bash run_demo.sh --complete`**. It runs the original main baseline/avoidance pair and unobstructed basic control, then the three additional baseline/avoidance pairs and all three physics-step refinements. It regenerates media, computes the presentation figures and recorded-state inspector, and builds `docs/index.html`. `verify_project.py` independently recomputes numeric metrics from raw arrays, checks the visible table and 726 embedded viewer samples, and confirms that the website media matches its physical recordings. The final record is `results/project_consistency.json`, also copied into `docs/assets/`.
+
+The numerical-only complete option reuses existing videos only when a semantic hash of raw arrays, physical source/model inputs, and media matches. If a platform produces different floating-point samples or the physical inputs change, the check asks you to rerender without `--no-video`. You can always run the main numerical-only command from step 4 to inspect physics without a graphics stack, and inspect the bundled presentation separately.
 
 The six-second simulation is not paced by wall-clock time. Rendering can take several minutes, and the three-position suite is longer. Progress is printed. Numerical assertions stop the run if the included main scenario does not show baseline collision and successful avoidance. Existing generated results are overwritten when their corresponding experiment is rerun.
 
@@ -74,7 +80,9 @@ The implementation uses **Ubuntu-compatible Python, MuJoCo, and basic NumPy line
 
 ## Homepage and GitHub publication
 
-The prepared homepage is [docs/index.html](docs/index.html). It includes the actual comparison videos, three-position results, controller explanation, and reproduction instructions. [GITHUB_PUBLISHING.md](GITHUB_PUBLISHING.md) gives the upload and Pages steps for account **JosLo761**. The target repository is **ur5e-obstacle-avoidance**; this package does not itself publish or authenticate to GitHub.
+The prepared homepage is [docs/index.html](docs/index.html). It is a complete English presentation with native MathML equations, a baseline error-dynamics derivation, capsule-clearance gradients, a null-space proof, torque actuation, free-space control evidence, three-position results, an inspector of recorded collision geometry, numerical validation, limitations, presentation navigation, and a print layout. Viewing it requires no Python installation. Videos use the bundled `docs/assets/` paths.
+
+For a validated rebuild after updating physical logs, use `bash run_demo.sh --complete`. When changing presentation text only, keep the existing matched recordings, run `python build_homepage.py`, then `python verify_project.py --check-webpage`. The lower-level figure/data preparation scripts are `build_presentation_figures.py` and `build_presentation_data.py`. The final builder uses only the standard library; the preparation scripts use the existing NumPy/Matplotlib/MuJoCo installation. Neither preparation step reruns a simulation. Math is pre-rendered inside `homepage_template.html`, with each original TeX equation retained in a MathML annotation. [GITHUB_PUBLISHING.md](GITHUB_PUBLISHING.md) gives the upload and Pages steps for account **JosLo761**. The target repository is **ur5e-obstacle-avoidance**; this package does not itself publish or authenticate to GitHub.
 
 ## Watch and inspect the included results
 
@@ -149,7 +157,7 @@ Tested numerical environment: Linux, Python 3.12.14, MuJoCo 3.3.7, NumPy 2.3.5, 
 
 The model meshes and their license are included, so running this project does not require cloning Menagerie or downloading a robot through ROS.
 
-## Run the complete experiment
+## Main single-placement experiment (advanced entry point)
 
 With the environment active:
 
@@ -204,7 +212,9 @@ ffmpeg -y -i results/UR5e_MuJoCo_Comparison.mp4 -vf "setpts=2.0*PTS" -an -c:v li
 | `build_model.py` | Documented changes from the licensed source model to the nominal-DH torque-driven scene. |
 | `analyze.py` | Publication-style figures from simulation logs. |
 | `render.py` | Synchronized replay, real-contact highlights, collision-geometry close-ups, and event pauses from recorded physical states. |
-| `run_all.py` | Reproduction entry point. |
+| `run_all.py` | Main comparison, free-space control, and validation. |
+| `run_complete_project.py` | Entire submission: all experiments, videos, evidence figures, webpage, and consistency checks. |
+| `verify_project.py` | Independent metric recomputation, video provenance, and webpage/data agreement. |
 | `run_three_positions.py` | Three fixed obstacle placements, paired physical simulations, step refinement, and sequential video. |
 | `analyze_three_positions.py` | English report, exact CSV metrics, and formal plots for the three-position suite. |
 | `search_scenario.py` | Optional development helper showing how a fixed demonstration was selected. It is not needed to reproduce the included experiment. |
@@ -342,4 +352,4 @@ The designed case's maximum `norm(J @ qdot_extra)` is approximately 6.4e-14 m/s 
 
 ## Submission status
 
-This package contains runnable project code, an isolated installer and execution launcher, explanatory source comments, a code walkthrough, the robot assets/license, simulation data, figures, videos, and a GitHub Pages homepage under `docs/`. Publication is prepared for account JosLo761 and repository `ur5e-obstacle-avoidance`; no repository or live homepage has been created by this local implementation. Follow `GITHUB_PUBLISHING.md` and preserve the third-party model license.
+This package contains runnable project code, an isolated installer and execution launcher, explanatory source comments, a code walkthrough, the robot assets/license, simulation data, figures, videos, and a GitHub Pages homepage under `docs/`. Publication is prepared for account JosLo761 and repository `ur5e-obstacle-avoidance`; the existing external repository must receive this revised code as well as the revised webpage. The small synchronization package and workflow described in `SYNC_PROJECT_FROM_PHONE.md` update both together. A prepared local revision does not itself verify the next public deployment. Preserve the third-party model license.

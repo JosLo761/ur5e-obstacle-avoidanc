@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "recordings_fingerprint": "17f2989c635d0dfb228dd39ab7d208ec9371f97949b91430bb8a8c9ccdcc7de7",
+  "media_sha256": {
+    "results/UR5e_MuJoCo_Comparison.mp4": "92c175eb039e641ec4f24801b5f8c2ca66b33f8ba06fdea7ee781f0e7c5b6c29",
+    "results/UR5e_MuJoCo_Comparison.png": "9a068b951ae67dcf9f72100d454a07c8bf0da90b70ebd9877e59b8d7df99ba48",
+    "results/three_positions/UR5e_Three_Positions.mp4": "5961a04b09bd3d454da6dbb98ecf81fd1c70c484479c82c4595b69cf646aa68b",
+    "results/three_positions/position_1/UR5e_MuJoCo_Comparison.mp4": "4021bb062c3c3f9160f72a06fc2e24de436deee88a232210a87f2a5efe7f6f57",
+    "results/three_positions/position_1/UR5e_MuJoCo_Comparison.png": "20326bcc81607c7ab7fcd9df8ffaebeea04a531728d9eb43aa37bfe03bb3d49a",
+    "results/three_positions/position_2/UR5e_MuJoCo_Comparison.mp4": "ab5affc973d11f86e44005858e338f91cbe4b98a861e4f7406e5dccda098de5f",
+    "results/three_positions/position_2/UR5e_MuJoCo_Comparison.png": "db80e63b98747b4da8510311f076119356901754cbd0f3194615253e5aaaed70",
+    "results/three_positions/position_3/UR5e_MuJoCo_Comparison.mp4": "9929c6313cf90faa4a2c07c42d4103e190d0b2b935014cb41a28b0d0a289c751",
+    "results/three_positions/position_3/UR5e_MuJoCo_Comparison.png": "d579769580e83533bf53d735a208c115feb5c241f7d9ae6b80537e7c6b00660e"
+  }
+}

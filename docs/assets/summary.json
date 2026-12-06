@@ -2,6 +2,31 @@
   "experiment": "Three additional fixed obstacle positions",
   "selection": "Preselected from geometric screening, then tested with active contacts.",
   "changed_parameter": "obstacle_center only",
+  "shared_settings": {
+    "q_initial": [
+      0.0,
+      -1.0471975511965976,
+      1.5707963267948966,
+      -0.5235987755982988,
+      1.5707963267948966,
+      0.0
+    ],
+    "point_a": [
+      -0.6517551633642569,
+      -0.1333,
+      0.2347607966083863
+    ],
+    "point_b": [
+      -0.4017551633642569,
+      0.1167,
+      0.3347607966083863
+    ],
+    "obstacle_radius": 0.055,
+    "move_duration": 5.0,
+    "hold_duration": 1.0,
+    "avoid_gain": 15.0,
+    "activation_distance": 0.16
+  },
   "shared_sphere_radius_m": 0.055,
   "shared_reference": {
     "point_a": [
@@ -288,30 +313,5 @@
       "refinement_clearance_change_mm": 7.702738077952631e-05,
       "refinement_passed": true
     }
-  ],
-  "shared_settings": {
-    "q_initial": [
-      0.0,
-      -1.0471975511965976,
-      1.5707963267948966,
-      -0.5235987755982988,
-      1.5707963267948966,
-      0.0
-    ],
-    "point_a": [
-      -0.6517551633642569,
-      -0.1333,
-      0.2347607966083863
-    ],
-    "point_b": [
-      -0.4017551633642569,
-      0.1167,
-      0.3347607966083863
-    ],
-    "obstacle_radius": 0.055,
-    "move_duration": 5.0,
-    "hold_duration": 1.0,
-    "avoid_gain": 15.0,
-    "activation_distance": 0.16
-  }
+  ]
 }

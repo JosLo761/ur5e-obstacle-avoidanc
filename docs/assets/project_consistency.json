@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "nominal_physical_runs": 9,
+  "refined_avoidance_runs": 3,
+  "recordings_fingerprint": "17f2989c635d0dfb228dd39ab7d208ec9371f97949b91430bb8a8c9ccdcc7de7",
+  "raw_metrics_recomputed": true,
+  "media_matches_recordings": true,
+  "webpage_checked": true,
+  "verified_viewer_frames": 726
+}
