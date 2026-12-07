@@ -19,7 +19,7 @@ import re
 import shutil
 
 ROOT = Path(__file__).resolve().parent
-REPOSITORY = "https://github.com/JosLo761/ur5e-obstacle-avoidance"
+REPOSITORY = "https://github.com/JosLo761/ur5e-obstacle-avoidanc"
 
 
 def inline_svg(path, identity, label):
@@ -74,6 +74,7 @@ def main():
         shutil.copyfile(ROOT / relative, assets / name)
 
     rows, centers, refinements, path_rows = [], [], [], []
+    reference_point_gaps_mm = {}
     a, b = summary["shared_settings"]["point_a"], summary["shared_settings"]["point_b"]
     direction = [b[j] - a[j] for j in range(3)]
     denominator = sum(value * value for value in direction)
@@ -89,6 +90,7 @@ def main():
                                      for j in range(3)) / denominator))
         path_gap = sum((a[j] + progress * direction[j] - center[j]) ** 2
                        for j in range(3)) ** 0.5 - summary["shared_settings"]["obstacle_radius"]
+        reference_point_gaps_mm[case["id"]] = 1000 * path_gap
         path_rows.append(f'<tr><th scope="row">{name}</th><td class="numeric">'
                          f'{1000 * path_gap:.3f}</td></tr>')
         rows.append(
@@ -166,6 +168,27 @@ def main():
         "@@FREE_PLOT@@": inline_svg(presentation / "free_space_control.svg", "free", "Free-space control experiment: recorded position error and surface clearance"),
         "@@THREE_PLOT@@": inline_svg(presentation / "three_position_evidence.svg", "suite", "All three obstacle positions: recorded position error and surface clearance"),
     }
+    # Bind the abstract and discussion to the same measurements as the table.
+    cases = summary["cases"]
+    designed_cases = [case["metrics"]["avoidance"] for case in cases]
+    wrist = next(case for case in cases if case["id"] == "position_3")
+    wrist_basic, wrist_avoid = wrist["metrics"]["baseline"], wrist["metrics"]["avoidance"]
+    headline_values = {
+        "SUITE_MAX_ERROR": max(row["max_tracking_error_mm"] for row in designed_cases),
+        "SUITE_MIN_GAP": min(row["minimum_clearance_mm"] for row in designed_cases),
+        "WRIST_PATH_GAP": reference_point_gaps_mm[wrist["id"]],
+        "WRIST_CONTACT": wrist["first_baseline_contact_s"],
+        "WRIST_BASIC": wrist_basic["max_tracking_error_mm"],
+        "WRIST_AVOID": wrist_avoid["max_tracking_error_mm"],
+        "WRIST_CLEARANCE": wrist_avoid["minimum_clearance_mm"],
+        "FREE_CONTROL": free["max_tracking_error_mm"],
+        "BLOCKED_CONTROL": original["baseline"]["max_tracking_error_mm"],
+        "DESIGNED_CONTROL": original["avoidance"]["max_tracking_error_mm"],
+    }
+    for name, value in headline_values.items():
+        replacements[f"@@{name}@@"] = f"{value:.3f}"
+    replacements["@@REFINEMENT_MAX@@"] = f'{max(abs(case["refinement_clearance_change_mm"]) for case in cases):.6f}'
+
     page = (ROOT / "homepage_template.html").read_text()
     for key, value in replacements.items():
         page = page.replace(key, value)
