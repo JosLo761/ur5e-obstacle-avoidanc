@@ -1,11 +1,14 @@
-# Commit this file under .github/workflows/ before uploading the intact ZIP.
-name: Organize and publish UR5e
+# Build the static presentation from the recorded simulation results.
+name: Publish UR5e project website
 
 on:
   push:
     branches: [main]
     paths:
-      - UR5e_Organize_Update.zip
+      - UR5e_Submission_Update.zip
+      - docs/**
+      - website/**
+      - build_homepage.py
   workflow_dispatch:
 
 permissions:
@@ -37,14 +40,14 @@ jobs:
           from subprocess import run
           from zipfile import ZipFile
 
-          package = Path("UR5e_Organize_Update.zip")
+          package = Path("UR5e_Submission_Update.zip")
           if package.is_file():
-              if sha256(package.read_bytes()).hexdigest() != "931b745a7fa9d2fd6930addbe37551760e08bda2fe53e273e8699a04eb780701":
+              if sha256(package.read_bytes()).hexdigest() != "87632b5509e278057dbe581bd07aa090ae2141274f6b1a2bbb7a99067a58d18f":
                   raise SystemExit("Upload the matching archive unchanged.")
               with ZipFile(package) as archive:
-                  if archive.namelist() != ["UR5e_Organize.patch"]:
+                  if archive.namelist() != ["UR5e_Submission.patch"]:
                       raise SystemExit("Unexpected archive content.")
-                  patch = archive.read("UR5e_Organize.patch")
+                  patch = archive.read("UR5e_Submission.patch")
               # Refuse out-of-date or conflicting changes before editing any files.
               run(["git", "apply", "--index", "--check", "--whitespace=nowarn", "-"],
                   input=patch, check=True)
@@ -52,20 +55,20 @@ jobs:
                   input=patch, check=True)
               package.unlink()
           elif not Path("website/homepage_template.html").is_file():
-              raise SystemExit("Commit UR5e_Organize_Update.zip at the repository root first.")
+              raise SystemExit("Commit UR5e_Submission_Update.zip at the repository root first.")
           PYTHON
 
       - name: Rebuild from recorded simulation results
         run: python3 build_homepage.py
 
-      - name: Commit the reproducible paper and generated assets
+      - name: Commit the repository updates and generated website
         shell: bash
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add --all
           if ! git diff --cached --quiet; then
-            git commit -m 'Organize UR5e project files and publish final presentation'
+            git commit -m 'Prepare UR5e project for submission'
             git push origin HEAD:main
           fi
 
