@@ -1,6 +1,8 @@
 # UR5e Trajectory Tracking and Whole-Arm Obstacle Avoidance
 
-Josue Luna Olague · Modern Robotics final project · Dr. Kim
+**Modern Robotics Final Project**
+
+Josue Luna Olague · Instructor Jesseop Kim
 
 A clear end-effector reference can still lead to an arm collision. This project compares
 resolved-rate flange tracking with and without a projected link-clearance correction in
