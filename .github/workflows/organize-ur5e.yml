@@ -1,0 +1,95 @@
+# Commit this file under .github/workflows/ before uploading the intact ZIP.
+name: Organize and publish UR5e
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - UR5e_Organize_Update.zip
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ur5e-publication
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Check and apply the reviewed project change
+        shell: bash
+        run: |
+          python3 - <<'PYTHON'
+          from hashlib import sha256
+          from pathlib import Path
+          from subprocess import run
+          from zipfile import ZipFile
+
+          package = Path("UR5e_Organize_Update.zip")
+          if package.is_file():
+              if sha256(package.read_bytes()).hexdigest() != "931b745a7fa9d2fd6930addbe37551760e08bda2fe53e273e8699a04eb780701":
+                  raise SystemExit("Upload the matching archive unchanged.")
+              with ZipFile(package) as archive:
+                  if archive.namelist() != ["UR5e_Organize.patch"]:
+                      raise SystemExit("Unexpected archive content.")
+                  patch = archive.read("UR5e_Organize.patch")
+              # Refuse out-of-date or conflicting changes before editing any files.
+              run(["git", "apply", "--index", "--check", "--whitespace=nowarn", "-"],
+                  input=patch, check=True)
+              run(["git", "apply", "--index", "--whitespace=nowarn", "-"],
+                  input=patch, check=True)
+              package.unlink()
+          elif not Path("website/homepage_template.html").is_file():
+              raise SystemExit("Commit UR5e_Organize_Update.zip at the repository root first.")
+          PYTHON
+
+      - name: Rebuild from recorded simulation results
+        run: python3 build_homepage.py
+
+      - name: Commit the reproducible paper and generated assets
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          if ! git diff --cached --quiet; then
+            git commit -m 'Organize UR5e project files and publish final presentation'
+            git push origin HEAD:main
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Package the published docs folder
+        uses: actions/upload-pages-artifact@v4
+        with:
+          name: github-pages
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Publish the packaged webpage
+        id: pages
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
