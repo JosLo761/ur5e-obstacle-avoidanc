@@ -4,8 +4,8 @@ Edit an expression in the accessible MathML of the template and keep its TeX
 annotation in agreement. This tool is NOT a simulation dependency. The delivered template already
 contains its vector equations, so run_demo.sh --complete still uses only the
 existing project packages. Run this script only after editing a formula:
-    python -m pip install -r requirements-website-math.txt
-    python typeset_website_math.py
+    python -m pip install -r website/requirements-website-math.txt
+    python website/typeset_website_math.py
     python build_homepage.py
 
 The visible equations are SVG paths and need no web font or online service.
@@ -18,7 +18,7 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def normalized_math(math):
@@ -118,8 +118,8 @@ def main():
     try:
         import ziamath
     except ImportError as error:
-        raise SystemExit('Optional equation editing requires: pip install -r requirements-website-math.txt') from error
-    template = ROOT / 'homepage_template.html'
+        raise SystemExit('Optional equation editing requires: pip install -r website/requirements-website-math.txt') from error
+    template = ROOT / 'website' / 'homepage_template.html'
     text = template.read_text()
     # Refresh an already-typeset template from its accessible equation source.
     # The SVG paths themselves are generated output, not the editing surface.

@@ -16,7 +16,7 @@ import numpy as np
 from geometry import RobotGeometry
 from simulate import load_model
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results/presentation"
 
 
@@ -58,6 +58,19 @@ def main():
         document["cases"][case["id"]] = pair
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "recorded_geometry.json").write_text(json.dumps(document, separators=(",", ":")) + "\n")
+    # Event annotations use the original 2 ms logs, not the 50 ms viewer grid.
+    with np.load(ROOT / "results/baseline.npz") as basic, np.load(
+        ROOT / "results/avoidance.npz"
+    ) as designed:
+        contacts = np.flatnonzero(basic["contacts"] > 0)
+        minimum = int(np.argmin(designed["clearance"]))
+        events = {
+            "initial_gap_mm": 1000 * float(designed["clearance"][0]),
+            "first_logged_basic_contact_s": float(basic["time"][contacts[0]])
+            if len(contacts) else None,
+            "minimum_designed_gap_time_s": float(designed["time"][minimum]),
+        }
+    (OUT / "close_passage_events.json").write_text(json.dumps(events, indent=2) + "\n")
     print(f"Prepared {len(document['times'])} synchronized frames per run from saved physics states.")
 
 

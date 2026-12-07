@@ -1,13 +1,13 @@
 """Build the complete GitHub Pages presentation using only the standard library.
 
-Equations are pre-rendered STIX SVG paths inside homepage_template.html, with
+Equations are pre-rendered STIX SVG paths inside website/homepage_template.html, with
 accessible MathML and original TeX alongside. They need no CDN or web font. This
 builder refreshes tables from verified JSON and embeds two vector plots and a
 recorded geometry dataset. It does not run physical simulations.
 
 After changing the physical recordings, first regenerate presentation assets:
-    python build_presentation_figures.py
-    python build_presentation_data.py
+    python -m tools.build_presentation_figures
+    python -m tools.build_presentation_data
 Then run this script. The preparation scripts use installed project packages;
 this final packaging step deliberately uses only Python's standard library.
 """
@@ -48,9 +48,10 @@ def main():
     verification = json.loads((ROOT / "results/validation_report.json").read_text())
     presentation = ROOT / "results/presentation"
     # Missing preparation outputs are reported with an actionable command.
-    required = ["free_space_control.svg", "three_position_evidence.svg", "recorded_geometry.json"]
+    required = ["free_space_control.svg", "three_position_evidence.svg",
+                "recorded_geometry.json", "close_passage_events.json"]
     if any(not (presentation / name).is_file() for name in required):
-        raise SystemExit("Run build_presentation_figures.py and build_presentation_data.py first.")
+        raise SystemExit("Run python -m tools.build_presentation_figures and python -m tools.build_presentation_data first.")
     folder = ROOT / "docs"
     assets = folder / "assets"
     assets.mkdir(parents=True, exist_ok=True)
@@ -120,9 +121,15 @@ def main():
         ("Basic / obstacle present", original["baseline"]),
         ("Designed / same obstacle", original["avoidance"]),
     ]:
-        contact = "Yes" if metrics["obstacle_contact_physics_steps"] else "No"
-        control.append(f'<tr><th scope="row">{name}</th><td class="numeric">'
-                       f'{metrics["max_tracking_error_mm"]:.3f}</td><td>{contact}</td></tr>')
+        gap = "Sphere outside workspace" if metrics is free else f'{metrics["minimum_clearance_mm"]:.3f}'
+        cells = [
+            f'{metrics["max_tracking_error_mm"]:.3f}',
+            f'{metrics["rms_tracking_error_mm"]:.3f}',
+            f'{metrics["final_tracking_error_mm"]:.3g}',
+            gap, metrics["obstacle_contact_physics_steps"], metrics["torque_saturated_physics_steps"]
+        ]
+        control.append(f'<tr><th scope="row">{name}</th>' +
+                       "".join(f"<td>{value}</td>" for value in cells) + "</tr>")
     labels = {
         "endpoint_position_m": "Flange position vs. simulator [m]",
         "endpoint_rotation": "Flange rotation matrix vs. simulator [dimensionless]",
@@ -158,12 +165,15 @@ def main():
     replacements = {
         "@@REPOSITORY@@": REPOSITORY,
         "@@RESULT_ROWS@@": "\n".join(rows),
-        "@@CONTROL_ROWS@@": "\n".join(control),
+        "@@MAIN_COMPARISONS@@": "\n".join(control),
         "@@PATH_ROWS@@": "\n".join(path_rows),
         "@@CENTER_ROWS@@": "\n".join(centers),
         "@@REFINEMENT_ROWS@@": "\n".join(refinements),
         "@@VALIDATION_ROWS@@": "\n".join(validation),
         "@@EXPLORER_DATA@@": recordings,
+        # Bundle the explorer's display code for offline inspection of docs/.
+        "@@CHART_SCRIPT@@": (ROOT / "website" / "presentation_charts.js").read_text(),
+        "@@NULL_RESIDUAL@@": f"{residual:.2e}",
         "@@CLIP_DESCRIPTIONS@@": json.dumps(descriptions).replace("<", "\\u003c"),
         "@@FREE_PLOT@@": inline_svg(presentation / "free_space_control.svg", "free", "Free-space control experiment: recorded position error and surface clearance"),
         "@@THREE_PLOT@@": inline_svg(presentation / "three_position_evidence.svg", "suite", "All three obstacle positions: recorded position error and surface clearance"),
@@ -173,7 +183,14 @@ def main():
     designed_cases = [case["metrics"]["avoidance"] for case in cases]
     wrist = next(case for case in cases if case["id"] == "position_3")
     wrist_basic, wrist_avoid = wrist["metrics"]["baseline"], wrist["metrics"]["avoidance"]
+    events = json.loads((presentation / "close_passage_events.json").read_text())
+    contact_time = events["first_logged_basic_contact_s"]
+    if contact_time is None:
+        raise ValueError("The paper requires a recorded baseline contact in the close-passage trial.")
     headline_values = {
+        "MAIN_INITIAL_GAP": events["initial_gap_mm"],
+        "MAIN_FIRST_CONTACT": contact_time,
+        "MAIN_TIGHT_TIME": events["minimum_designed_gap_time_s"],
         "SUITE_MAX_ERROR": max(row["max_tracking_error_mm"] for row in designed_cases),
         "SUITE_MIN_GAP": min(row["minimum_clearance_mm"] for row in designed_cases),
         "WRIST_PATH_GAP": reference_point_gaps_mm[wrist["id"]],
@@ -189,7 +206,7 @@ def main():
         replacements[f"@@{name}@@"] = f"{value:.3f}"
     replacements["@@REFINEMENT_MAX@@"] = f'{max(abs(case["refinement_clearance_change_mm"]) for case in cases):.6f}'
 
-    page = (ROOT / "homepage_template.html").read_text()
+    page = (ROOT / "website" / "homepage_template.html").read_text()
     for key, value in replacements.items():
         page = page.replace(key, value)
     if re.search(r"@@[A-Z_]+@@", page):

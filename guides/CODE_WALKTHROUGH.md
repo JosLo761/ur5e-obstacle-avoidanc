@@ -130,4 +130,32 @@ A recording fingerprint hashes array names, dtypes, shapes, and sample bytes tog
 
 The mathematical presentation is organized as a causal argument: define the position task, establish unobstructed baseline tracking, identify link contact as the failure mechanism, measure capsule clearance, project its gradient into the position-task null space, and inspect physical outcomes. Long DH and objective-function derivations remain expandable.
 
-Visible formulas use pre-rendered STIX SVG paths. Independent statements wrap between SVG fragments on narrow screens, while each expression keeps its glyph proportions. Accessible MathML and original TeX remain in the template. `typeset_website_math.py` is an optional editing tool; it is not called by the simulation or complete-project pipeline. Thus rebuilding the project does not require a new graphics/math package beyond the existing locked environment.
+Visible formulas use pre-rendered STIX SVG paths. Independent statements wrap between SVG fragments on narrow screens, while each expression keeps its glyph proportions. Accessible MathML and original TeX remain in the template. `website/typeset_website_math.py` is an optional editing tool; it is not called by the simulation or complete-project pipeline. Thus rebuilding the project does not require a new graphics/math package beyond the existing locked environment.
+
+## Why the SVD cutoff and damping differ
+
+The implemented `np.linalg.pinv(J, rcond=1e-10)` inverts retained singular values
+and discards values below a relative threshold. The projector `I - J^+ J`
+removes motion along the retained right-singular directions. With full row rank
+at that threshold, the added term has zero Cartesian position velocity in exact
+arithmetic. In numerical experiments the residual is recorded as
+`norm(J @ extra)` before common speed limiting.
+
+A damped least-squares inverse would replace each inverse gain with
+`sigma / (sigma**2 + lambda**2)`. Along a retained right-singular direction,
+`I - J_damped @ J` would leave a fraction
+`lambda**2 / (sigma**2 + lambda**2)`. The resulting secondary command generally
+changes the task velocity. The simulation results here use the cutoff-based
+inverse. The distinction matters when comparing controllers near singularity.
+
+Three checks for explaining the result:
+
+1. Why does a clear flange segment still admit a collision? Compare the
+   point-to-sphere clearance to the minimum capsule-to-sphere clearance. The
+   latter depends on the changing posture and the thickness of the links.
+2. Why can posture change while a velocity request is preserved? At full row
+   rank the three-coordinate position task leaves three joint-rate directions
+   in the null space. Orientation remains unconstrained.
+3. Why is a positive recorded gap not a proof of safety? The projected gradient
+   is local, the primary command can reduce clearance, and actuator limits and
+   dynamics affect execution. The tests establish clearance for the modeled runs.

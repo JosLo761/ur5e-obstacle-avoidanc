@@ -16,7 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results/presentation"
 BASIC, DESIGNED, FREE = "#c04832", "#007d77", "#3158a6"
 
@@ -47,8 +47,8 @@ def main():
     fig, axes = plt.subplots(2, 1, figsize=(10.7, 6.6), sharex=True,
                              constrained_layout=True)
     for file, label, color, style in [
-        ("baseline_free", "Basic / unobstructed", FREE, "--"),
-        ("baseline", "Basic / obstacle present", BASIC, "-"),
+        ("baseline_free", "Basic / unobstructed", FREE, "-."),
+        ("baseline", "Basic / obstacle present", BASIC, "--"),
         ("avoidance", "Designed / same obstacle", DESIGNED, "-"),
     ]:
         with np.load(ROOT / "results" / f"{file}.npz") as data:
@@ -60,10 +60,19 @@ def main():
             if file != "baseline_free":
                 axes[1].plot(data["time"], 1000 * data["clearance"],
                              color=color, ls=style)
+            if file == "baseline":
+                hits = np.flatnonzero(data["contacts"] > 0)
+                if len(hits):
+                    first_contact = float(data["time"][hits[0]])
+                    for axis in axes:
+                        axis.axvline(first_contact, color=BASIC, ls=":", lw=1)
+            elif file == "avoidance":
+                nearest = int(np.argmin(data["clearance"]))
+                axes[1].plot(data["time"][nearest], 1000 * data["clearance"][nearest],
+                             marker="o", ms=5, color=DESIGNED)
     axes[0].set_ylabel("Position error [mm]")
     axes[0].set_ylim(1e-4, 250)
     axes[0].legend(loc="upper left", frameon=True, framealpha=1)
-    axes[0].set_title("Control experiment: the basic law tracks until a link is obstructed", loc="left")
     axes[1].axhline(0, color="#172b40", linewidth=1.3, ls="--")
     axes[1].set_ylabel("Minimum surface gap [mm]")
     axes[1].set_xlabel("Simulation time [s]")
@@ -78,18 +87,18 @@ def main():
     for row, case in enumerate(summary["cases"]):
         for mode, label, color in [("baseline", "Basic", BASIC),
                                     ("avoidance", "Designed", DESIGNED)]:
+            style = "--" if mode == "baseline" else "-"
             with np.load(ROOT / "results/three_positions" / case["id"] / f"{mode}.npz") as data:
                 error = 1000 * np.linalg.norm(data["desired"] - data["actual"], axis=1)
                 axes[row, 0].semilogy(data["time"], np.maximum(error, 1e-4),
-                                      color=color, label=label)
+                                      color=color, ls=style, label=label)
                 axes[row, 1].plot(data["time"], 1000 * data["clearance"],
-                                  color=color, label=label)
+                                  color=color, ls=style, label=label)
         axes[row, 0].set_ylabel("Position error [mm]")
         axes[row, 1].set_ylabel("Surface gap [mm]")
         axes[row, 0].set_ylim(1e-4, 150)
         axes[row, 1].axhline(0, color="#172b40", linewidth=1.2, ls="--")
         axes[row, 0].set_title(case["name"], loc="left")
-        axes[row, 1].set_title("Positive gap means separated surfaces", loc="left")
         for axis in axes[row]:
             axis.set_xlim(0, 6)
             axis.axvline(case["first_baseline_contact_s"], color=BASIC,

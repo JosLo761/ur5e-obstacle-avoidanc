@@ -35,7 +35,7 @@ def main():
         # The three-position command includes all three 0.5 ms refinements.
         options = ["--no-video"] if args.no_video else []
         commands = [["run_all.py", *options], ["run_three_positions.py", *options]]
-    commands += [["build_presentation_figures.py"], ["build_presentation_data.py"]]
+    commands += [["-m", "tools.build_presentation_figures"], ["-m", "tools.build_presentation_data"]]
     # Record provenance only after every requested renderer has succeeded.
     # Numerical-only mode must verify the existing pairing instead of making
     # a new pairing claim for videos that it did not render.

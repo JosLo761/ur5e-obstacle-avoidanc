@@ -14,7 +14,7 @@ from geometry import RobotGeometry
 from kinematics import endpoint
 from controllers import command, reference
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def kinematic_run(geometry, q0, a, b, center, radius, avoid=False, gain=30.0, dt=0.01):

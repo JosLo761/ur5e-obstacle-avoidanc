@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 470" role="img" aria-labelledby="arch-title arch-description">
+  <title id="arch-title">Two-rate closed-loop UR5e controller</title>
+  <desc id="arch-description">Reference and feedback feed the Cartesian tracking branch. The sphere and joint positions feed the capsule distances and projected avoidance branch. These velocities are combined and limited, then held for the inner loop. The inner loop uses measured joint speed and center-of-mass gravity compensation to command limited torque. MuJoCo integrates the dynamics and feeds back joint positions and velocities.</desc>
+  <defs>
+    <marker id="arch-arrow" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#253d4b"/></marker>
+  </defs>
+  <style>
+    text {font-family:system-ui,sans-serif;fill:#162d3d;font-size:15px}
+    .label {font-weight:700}
+    .sub {font-size:13px}
+    .box {fill:white;stroke:#64808a;stroke-width:1.2}
+    .arrow {fill:none;stroke:#253d4b;stroke-width:1.55;marker-end:url(#arch-arrow)}
+    .feedback {fill:none;stroke:#253d4b;stroke-width:1.55}
+  </style>
+  <rect x="16" y="12" width="958" height="214" rx="9" fill="#edf5f4" stroke="#c2d5d5"/>
+  <rect x="16" y="245" width="958" height="178" rx="9" fill="#f0f3f7" stroke="#c4d0da"/>
+  <text class="label" x="42" y="41">Cartesian command · every 2 ms</text>
+  <text class="label" x="42" y="273">Torque and dynamics · every physics step (1 ms nominal)</text>
+  <g class="box">
+    <rect x="48" y="64" width="174" height="54" rx="5"/>
+    <rect x="295" y="64" width="202" height="54" rx="5"/>
+    <rect x="48" y="145" width="174" height="54" rx="5"/>
+    <rect x="295" y="145" width="202" height="54" rx="5"/>
+    <rect x="620" y="112" width="234" height="61" rx="5"/>
+    <rect x="48" y="303" width="174" height="63" rx="5"/>
+    <rect x="362" y="303" width="217" height="63" rx="5"/>
+    <rect x="722" y="303" width="182" height="63" rx="5"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="135" y="86" class="label">Quintic reference</text><text x="135" y="105" class="sub">Target position and velocity</text>
+    <text x="396" y="86" class="label">Cartesian tracking</text><text x="396" y="105" class="sub">Flange FK, Jacobian and SVD</text>
+    <text x="135" y="167" class="label">Capsule distances</text><text x="135" y="186" class="sub">Sphere and measured joints</text>
+    <text x="396" y="167" class="label">Null-space avoidance</text><text x="396" y="186" class="sub">Weighted gradients and projection</text>
+    <text x="737" y="137" class="label">Add and limit joint rates</text><text x="737" y="157" class="sub">Hold the joint velocity reference</text>
+    <text x="135" y="329" class="label">Gravity compensation</text><text x="135" y="349" class="sub">COM point Jacobians</text>
+    <text x="470" y="329" class="label">Torque-level controller</text><text x="470" y="349" class="sub">Velocity feedback and clipping</text>
+    <text x="813" y="329" class="label">MuJoCo physics</text><text x="813" y="349" class="sub">Dynamics, limits and contacts</text>
+  </g>
+  <path class="arrow" d="M222 91 H295"/>
+  <path class="arrow" d="M222 172 H295"/>
+  <path class="arrow" d="M396 118 V145"/>
+  <text x="406" y="136" class="sub">J and J⁺</text>
+  <path class="arrow" d="M497 91 H547 V129 H620"/>
+  <path class="arrow" d="M497 172 H547 V158 H620"/>
+  <path class="arrow" d="M689 173 V229 H532 V303"/>
+  <text x="546" y="220" class="sub">Held joint-rate command</text>
+  <path class="arrow" d="M222 334 H362"/>
+  <text x="251" y="323" class="sub">Holding torque</text>
+  <path class="arrow" d="M579 334 H722"/>
+  <text x="608" y="323" class="sub">Motor torques</text>
+  <path class="feedback" d="M813 366 V398 H135"/>
+  <path class="arrow" d="M470 398 V366"/>
+  <path class="arrow" d="M135 398 V366"/>
+  <path class="arrow" d="M813 398 H932 V211 H273 V106 H295"/>
+  <path class="arrow" d="M273 211 H135 V199"/>
+  <text x="551" y="390" class="sub">Measured state (q, q̇)</text>
+  <text x="410" y="454" text-anchor="middle" class="sub">The basic controller uses the same loop with zero projected avoidance velocity.</text>
+</svg>
