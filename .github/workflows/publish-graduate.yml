@@ -1,0 +1,102 @@
+# Commit this file under .github/workflows/ before uploading the intact ZIP.
+name: Publish graduate UR5e project
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - UR5e_Graduate_Update.zip
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ur5e-publication
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Verify and apply the graduate project update
+        shell: bash
+        run: |
+          python3 - <<'PYTHON'
+          from hashlib import sha256
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+
+          root = Path.cwd().resolve()
+          archive = root / "UR5e_Graduate_Update.zip"
+          if archive.is_file():
+              expected = "3b42df0d89becd920e21498552a351485b3a35d1ee30d5eba2cdbc0406593fdb"
+              if sha256(archive.read_bytes()).hexdigest() != expected:
+                  raise SystemExit("Upload the matching ZIP unchanged.")
+              with ZipFile(archive) as package:
+                  files = []
+                  for entry in package.infolist():
+                      path = PurePosixPath(entry.filename)
+                      if (entry.is_dir() or path.is_absolute() or not path.parts
+                          or ".." in path.parts or path.parts[0] in {".git", ".github"}):
+                          raise SystemExit(f"Unexpected entry: {entry.filename}")
+                      target = root.joinpath(*path.parts)
+                      if target.is_symlink() or not target.resolve().is_relative_to(root):
+                          raise SystemExit(f"Unsafe destination: {entry.filename}")
+                      files.append((entry, target))
+                  for entry, target in files:
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      target.write_bytes(package.read(entry))
+                      target.chmod((entry.external_attr >> 16) & 0o777 or 0o644)
+              archive.unlink()
+          elif not (root / "docs/assets/control_architecture.svg").is_file():
+              raise SystemExit("Commit UR5e_Graduate_Update.zip at the repository root first.")
+          PYTHON
+
+      - name: Rebuild from recorded simulation results
+        run: python3 build_homepage.py
+
+      - name: Commit the reproducible paper and generated assets
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish validated UR5e graduate project'
+            git push origin HEAD:main
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Package the published docs folder
+        uses: actions/upload-pages-artifact@v4
+        with:
+          name: github-pages
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Publish the packaged webpage
+        id: pages
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
