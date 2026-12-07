@@ -2,19 +2,21 @@
 
 Josue Luna Olague · Modern Robotics final project · Dr. Kim
 
-**[Project homepage](https://joslo761.github.io/ur5e-obstacle-avoidanc/)** ·
-**[Derivation and implementation guide](guides/CODE_WALKTHROUGH.md)** ·
-**[Recorded comparison video](docs/assets/comparison.mp4)**
-
 A clear end-effector reference can still lead to an arm collision. This project compares
 resolved-rate flange tracking with and without a projected link-clearance correction in
-a torque-driven UR5e simulation. Both controllers follow the same timed reference.
-NumPy implements the kinematics, distance gradients, gravity compensation, and control
-laws. MuJoCo advances the dynamics, resolves contact, and renders the experiment.
+a torque-driven UR5e simulation. In the main obstacle trial, the basic controller
+contacts the sphere. Under the same conditions, the designed controller records zero
+contacts, maintains 6.313 mm of minimum clearance, and limits peak flange error to
+0.321 mm.
 
-**Read or reproduce.** Open `docs/index.html` in a browser with `docs/assets/` alongside
-it to read the paper, view the equations, and play the bundled recordings. Simulation and
-figure regeneration are separate workflows and require the environment below.
+| Goal | Start here |
+| --- | --- |
+| Review the project without installing software | [Project homepage](https://joslo761.github.io/ur5e-obstacle-avoidanc/) · [Results and videos](https://joslo761.github.io/ur5e-obstacle-avoidanc/#evidence) |
+| Reproduce the main experiment | [Clean installation on Ubuntu or WSL2](#install-on-a-clean-computer) · [Run commands](#run-the-experiments) |
+| Follow the equations into the implementation | [Commented code walkthrough](guides/CODE_WALKTHROUGH.md) · [Source map](#how-the-code-and-evidence-are-organized) |
+
+The public homepage contains the equations, diagrams, plots, and videos. To open it
+offline, keep `docs/index.html` and `docs/assets/` together.
 
 ## Install on a clean computer
 
@@ -35,7 +37,7 @@ sudo apt install -y git python3 python3-venv python3-pip libgl1 libegl1 libglfw3
 git clone https://github.com/JosLo761/ur5e-obstacle-avoidanc.git
 cd ur5e-obstacle-avoidanc
 bash setup.sh
-bash run_demo.sh --check
+bash run_demo.sh --no-video
 ```
 
 If you received the complete ZIP, extract it and enter the folder containing this README
@@ -56,10 +58,11 @@ and its media remain in [docs](docs/).
 | --- | --- |
 | `bash run_demo.sh --no-video` | Model checks, close-passage basic and avoidance trials, free-space tracking control, and numerical plots |
 | `bash run_demo.sh` | The same primary experiment, plus its side-by-side MP4 |
-| `bash run_demo.sh --three-positions` | Three paired placement trials, physics-step refinement, figures, and videos |
+| `bash run_demo.sh --three-positions --no-video` | Three paired placement trials, 0.5 ms physics-step refinement, figures, and CSV summaries |
+| `bash run_demo.sh --three-positions` | The same three-placement study with comparison videos |
 | `bash run_demo.sh --complete` | All experiments, evidence, website, and consistency checks |
 
-Start with the numerical-only main run to confirm setup on a machine without a working
+The numerical commands produce tracking plots, clearance plots, and logs without an
 OpenGL context. The complete run regenerates the corresponding files under `results/`
 and `docs/`. Back up custom runs before reusing the same output directories.
 
@@ -111,6 +114,10 @@ with engine contact, and can represent a single sustained obstruction.
 These results support local avoidance for the tested geometry and timed reference.
 The sphere centers were selected for evaluation. Performance on hardware, arbitrary
 object shapes, moving obstacles, and full-pose tasks was outside the evaluated scope.
+
+The [archived supporting material](archive/supporting-material.zip) contains the
+incremental derivation scripts, the exploratory easy-obstacle run, and earlier
+publishing notes. The archive preserves their original paths.
 
 ## Rebuild the site from saved evidence
 

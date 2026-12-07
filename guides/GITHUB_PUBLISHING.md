@@ -1,21 +1,19 @@
 # Publish the static site on GitHub Pages
 
-The canonical website is `docs/index.html` with its relative `docs/assets/`
-folder. The HTML already contains the equations, figures, tables, and viewer
-data. Hosting these files requires no Python or robotics packages.
+The public site uses `docs/index.html` and the adjacent `docs/assets/` folder.
+The HTML contains the equations, figures, tables, and recorded-state viewer.
+Readers need only a browser to use the page.
 
-For an existing repository checkout, copy the files from this archive into the
-checkout while retaining its Git history. Commit the new files. If the existing
-GitHub Pages source is **GitHub Actions**, publish the updated `docs/` folder
-using the repository's Pages workflow or install the included
-`.github/workflows/pages.yml`. The included workflow triggers on changes to
-`docs/` or on manual dispatch. It uploads the committed static assets and then
-deploys them.
+## Update the existing repository
 
-For a new repository, you can instead choose **Settings → Pages → Deploy from a
-branch**, then choose `main` and `/docs`. Add the repository link and Pages URL to
-the assignment submission.
+1. Edit the source in `website/homepage_template.html`.
+2. Run `python3 build_homepage.py` to assemble the page from recorded evidence.
+3. Run `.venv/bin/python verify_project.py --check-webpage` to check the page,
+   figures, and media against the recordings.
+4. Commit the source and rebuilt page to `main`. The
+   [Pages workflow](../.github/workflows/organize-ur5e.yml) publishes the
+   `docs/` directory. It can also be run manually from GitHub Actions.
 
-Verify that the homepage, equations, architecture diagram, and a comparison
-video load at the published URL. The uploaded project archive is for source
-distribution. GitHub Pages publishes the committed files under `docs/`.
+If the experiment changes, run `bash run_demo.sh --complete` to regenerate the
+recordings and site together. Keep `docs/assets/` beside `docs/index.html` when
+viewing the page offline.

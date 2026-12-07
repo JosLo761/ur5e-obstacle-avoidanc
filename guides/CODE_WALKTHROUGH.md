@@ -12,7 +12,7 @@ This guide accompanies the explanatory comments inside the Python modules. The c
 6. `validate.py`: independent numerical checks of the preceding mathematics.
 7. `render.py`: replay annotations and videos of recorded physical motion.
 
-`setup.sh`, `doctor.py`, and `run_demo.sh` handle installation and execution. They are not part of the control law. `lessons/` preserves the earlier incremental derivations for teaching purposes; running those lessons is optional.
+`setup.sh`, `doctor.py`, and `run_demo.sh` handle installation and execution. They are not part of the control law. The earlier incremental derivations are included in the [supporting material archive](../archive/supporting-material.zip).
 
 ## Array dimensions and units
 
